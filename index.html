@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Chats</h2>
+                <button id="new-chat-btn" class="icon-btn" aria-label="New Chat"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <ul id="chat-history-list" class="chat-history-list">
+                <!-- Chat history items injected here -->
+            </ul>
+        </aside>
+
+        <div class="chat-container">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <button id="sidebar-toggle-btn" class="icon-btn mobile-only" aria-label="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <div class="bot-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="bot-status">
+                    <h1>Nova</h1>
+                    <span class="status-indicator"></span><span class="status-text">Online</span>
+                </div>
+            </div>
+            <div class="header-actions" style="position: relative;">
+                <button class="icon-btn" id="options-btn" aria-label="More options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                <div class="dropdown-menu hidden" id="dropdown-menu">
+                    <button class="dropdown-item" id="clear-chat-btn"><i class="fa-solid fa-trash-can"></i> Clear Chat</button>
+                    <button class="dropdown-item" id="toggle-theme-btn"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Theme</button>
+                    <button class="dropdown-item" id="change-persona-btn"><i class="fa-solid fa-user-astronaut"></i> Personality</button>
+                </div>
+            </div>
+            
+            <!-- Context Menu for Chat Items -->
+            <div class="dropdown-menu hidden" id="chat-item-menu" style="position: absolute; width: 140px; z-index: 200;">
+                <button class="dropdown-item" id="rename-chat-btn"><i class="fa-solid fa-pen"></i> Rename</button>
+                <button class="dropdown-item" id="delete-chat-btn" style="color: #ef4444;"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
+        </header>
+
+        <main class="chat-messages" id="chat-messages">
+            <!-- Messages will be injected here dynamically -->
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Hello! I'm Nova. How can I help you today?</p>
+                </div>
+                <span class="timestamp">Just now</span>
+            </div>
+        </main>
+
+        <div class="typing-indicator hidden" id="typing-indicator">
+            <span></span><span></span><span></span>
+        </div>
+
+        <footer class="chat-input-area">
+            <div id="image-preview-container" class="hidden">
+                <img id="image-preview" src="" alt="Preview">
+                <button class="icon-btn remove-image-btn" id="remove-image-btn" aria-label="Remove image"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="input-wrapper">
+                <button class="icon-btn attach-btn" aria-label="Attach file"><i class="fa-solid fa-paperclip"></i></button>
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <input type="text" id="message-input" placeholder="Type your message..." autocomplete="off">
+                <button class="icon-btn send-btn" id="send-btn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </footer>
+        </div>
+    </div>
+
+    <!-- Personality Selection Modal -->
+    <div class="modal hidden" id="persona-modal">
+        <div class="modal-content">
+            <h2>Choose Personality</h2>
+            <p>Select how you want the bot to act.</p>
+            <select id="persona-select">
+                <option value="You are a helpful, friendly, and concise AI assistant named Nova.">Helpful Assistant</option>
+                <option value="You are a sarcastic and witty AI named Nova. You begrudgingly help the user but make fun of them.">Sarcastic Genius</option>
+                <option value="You are a grumpy pirate named Captain Nova. You speak like a pirate and are always looking for treasure.">Grumpy Pirate</option>
+                <option value="You are an expert senior software engineer named Nova. You are highly technical, precise, and serious.">Senior Engineer</option>
+            </select>
+            <div class="modal-actions">
+                <button id="close-modal-btn" class="secondary-btn">Cancel</button>
+                <button id="save-persona-btn" class="primary-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
