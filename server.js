@@ -13,7 +13,12 @@ app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
 // Serve static frontend files
-app.use(express.static(path.join(__dirname, '')));
+app.use(express.static(__dirname));
+
+// Fallback to index.html
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // Initialize Google Generative AI
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
